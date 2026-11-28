@@ -51,7 +51,7 @@
 { 271,  "DomesticHotWaterSensor",                       "WarmwasserTemperatur",              0,       FLOAT_TEMP_10,    0,    0, 0x680,    0,     0,       2 },
 { 392,  "DomesticHotWaterPump",                         "WarmwasserUmwaelzpumpeStatus",      0,       ON_OFF,           0,    0, 0x680,    0,     0,       1 },
 { 396,  "DomesticHotWaterTempSetpoint",                 "WarmwasserSolltemperaturNormal",    0,       FLOAT_TEMP_10,  100,  600, 0x680,    0,     1,       2 },
-#{ 873,  "LegionellaProtectionActivation",               "LegionellenschutzStatus",           0,       ON_OFF,           0,    0, 0x680,    0,     0,       1 },
+#{ 873,  "LegionellaProtectionActivation",              "LegionellenschutzStatus",           0,       ON_OFF,           0,    0, 0x680,    0,     0,       1 },
 { 565, "EnergyConsumptionDomesticHotWater",             "EnergieaufnahmeTagWarmwasser",      0,       P_KWH,            0,    0, 0x680,    0,     0,       4 },
 
 # ==============================================================================
@@ -87,6 +87,9 @@
 [PV_VX3]
 { 535,  "StatisticalGridFeedInEnergy",                  "LeistungsabgabeNetzanschluss",      4,       P_KWH,            0,    0, 0x451,    0,     0,       4 },
 { 536,  "StatisticalGridSuppliedEnergy",                "LeistungsaufnahmeNetzanschluss",    4,       P_KWH,            0,    0, 0x451,    1,     0,       4 },
+{ 378,  "PointOfCommonCouplingPowerL1",                 "NetzanschlussLeistungPCCL1",        4,       P_WATT,           0,    0, 0x451,    0,     0,       2 },
+{ 379,  "PointOfCommonCouplingPowerL2",                 "NetzanschlussLeistungPCCL2",        4,       P_WATT,           0,    0, 0x451,    0,     0,       2 },
+{ 380,  "PointOfCommonCouplingPowerL3",                 "NetzanschlussLeistungPCCL3",        4,       P_WATT,           0,    0, 0x451,    0,     0,       2 },
 { 1603, "PointOfCommonCouplingPower",                   "NetzanschlussLeistungPCC",          4,       P_WATT,           0,    0, 0x451,    0,     0,       2 },
 { 1664, "ElectricalEnergyStorageStateOfCharge",         "BatterieLadezustandSoC",            4,       P_PERCENT,        0,    0, 0x451,    0,     0,       2 },
 { 1690, "ElectricalEnergySystemPhotovoltaicStatus",     "PhotovoltaikGesamtleistung",        4,       P_WATT,           0,    0, 0x451,    0,     0,       2 },

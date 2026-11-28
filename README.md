@@ -195,6 +195,34 @@ Starting with **v1.14.0**, the HCV Web Interface allows you to adjust parameters
 # 🛠️ Changelog & What's New
 <br>
 
+## Release v1.55
+
+### What's New in v1.55
+
+* **Home Assistant JSON:** Fixed DID value synchronization and discovery templates (`value_json` fallback) for Home Assistant so values not transmitted in every cycle reliably retain their previous state and `LoadProhibited` crashes during discovery are prevented.
+
+---
+
+### Changes Included Since v1.52
+
+#### v1.54
+
+* **Log Conversion & Download:** Fixed an issue when converting and downloading CAN logs.
+* **Vitocharge VX3 (CAN):** Enhanced CAN handling for VX3 (`DID 451`, Service `0x77`).
+* **Vitocharge VX3 (DIDs):** Added support for VX3 DIDs `378`–`380`.
+
+#### v1.53
+
+* **Home Assistant Auto-Discovery:** Added Home Assistant auto-discovery support for Vitocharge VX3.
+
+---
+
+### Update Notes
+
+* **Existing Home Assistant Entities:** After updating to v1.55, re-triggering Home Assistant discovery is recommended so the updated `value_template` definitions are applied.
+* **Custom DIDs:** Continue maintaining custom or model-specific DID additions in `user.did` so they persist across firmware updates.
+* **vcalobj.did**: You also need to update to the actual vcalobj.did
+
 ## Firmware V1.52 – Home Assistant Discovery and DID control update
 
 * ### New Features
