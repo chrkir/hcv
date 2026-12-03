@@ -195,6 +195,17 @@ Starting with **v1.14.0**, the HCV Web Interface allows you to adjust parameters
 # 🛠️ Changelog & What's New
 <br>
 
+# Release v1.60
+## What's New in v1.60 ? The  HCV-POE Variant !
+
+* **HCV PoE Variant Support:** Added hardware adaptation for the new Power-over-Ethernet (PoE) board revision. 
+
+* **Unified Firmware (Common Build):** Single firmware binary supporting all current hardware variants (Wi-Fi, Ethernet, and Ethernet + PoE).
+
+* **Wi-Fi Reconnect & Watchdog:** Fixed Wi-Fi reconnect/reset handling and resolved an issue where the Wi-Fi watchdog (AP detection) was disabled.
+
+* **OTA Firmware Verification:** Added extended integrity and CRC verification for firmware binaries during updates.
+
 ## Release v1.55
 
 ### What's New in v1.55
