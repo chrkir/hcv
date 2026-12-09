@@ -1,64 +1,43 @@
-﻿v
-## Please also read the HCV Description in the docu folder.
+# embdes HCV – Viessmann CAN-to-MQTT Adapter
 
-An isolated, passive CAN-bus adapter to fetch local data from Viessmann E3-generation heat pumps (e.g., Vitocal 250-A, 252-A) and stream it via Wi-Fi to MQTT with native Home Assistant Auto-Discovery.
+> 📄 **Documentation & Downloads:** Detailed PDF manuals, firmware binaries (`.bin`), and `.did` profiles are available at **[embdes.com](https://embdes.com/download_e.html)** ([Deutsch](https://embdes.com/download.html)) and in the `/docu` folder.  
+> 📜 **Version History:** See **[CHANGELOG.md](CHANGELOG.md)** for all firmware and hardware release notes.
 
-## 🚀 Key Features
-
-- **100% Local Control:** No internet dependency, no official ViCare Cloud API rate limits.
-- **Hardware Protection:** Features full galvanic isolation to protect your expensive heat pump from electrical damage.
-- **Passive Sniffing:** Read-only operation ensures zero interference with the heating system's warranty.
-- **Plug & Play for Home Assistant:** Built-in MQTT Discovery automatically creates all entities (temperatures, flow rates in L/h, energy in kWh, and states) without writing a single line of YAML.
-- **Universal Compatibility:** Works seamlessly with Home Assistant, ioBroker, Node-RED, openHAB, and Symcon.
+An isolated CAN-bus adapter to read and control local data from Viessmann heat pumps (**Vitocal 250 / E3 series** and **Vitocal 200 / WO1C series**) as well as **Vitocharge VX3** battery storage systems, streaming structured JSON via **Wi-Fi, Ethernet (LAN), or Power-over-Ethernet (PoE)** to MQTT with native **Home Assistant Auto-Discovery**.
 
 ---
 
-## 🔀 Supported Series & Target Selection (V200 vs. V250)
+## 🚀 Key Features
 
-This project supports both the **E3 Generation (e.g., Vitocal 250-A, 252-A)** and the **V200/WO1C CAN Protocol (e.g., Vitocal 200-S, 200-A, HCV)** via dedicated software builds.
+- **100% Local Control:** No internet dependency, no cloud latency, and no ViCare Cloud API rate limits.
+- **Full Galvanic Isolation:** Protects your heat pump's main controller board against ground loops and voltage transients.
+- **Flexible Connectivity (Wi-Fi, LAN & PoE):** Available in Wi-Fi, Ethernet, and Ethernet + PoE hardware revisions—all powered by a single unified firmware image (`HCV-*.bin`) with automatic hardware detection.
+- **Safe Bus Operation & Write Support:** Operates in non-intrusive passive listening mode on the internal refrigerant bus (Plug 72) while supporting targeted write commands (`HCV/writeDid` & Web UI) for approved setpoints, or active UDS polling on the external system bus (Plug 91).
+- **Plug & Play for Home Assistant:** Built-in MQTT Auto-Discovery automatically creates all entities (temperatures, flow rates in `L/h`, energy counters in `kWh`, power in `W`, and binary states) without manual YAML configuration.
+- **Universal Smart-Home Compatibility:** Works seamlessly with Home Assistant, ioBroker, evcc, Node-RED, openHAB, and IP-Symcon.
 
-| Feature / Setting | Vitocal 250 (E3 Series) | Vitocal 200 (HCV / WO1C Series) |
+---
+
+## 🔀 Supported Series & Target Selection (V250 / E3 vs. V200)
+
+This project supports both the **E3 / One Base Generation** (e.g., Vitocal 250-A, 250-S, 252-A, 150-A, plus Vitocharge VX3) and the **Vitocal 200 / WO1C CAN Protocol** (e.g., Vitocal 200-A, 200-S) via dedicated firmware builds.
+
+| Feature / Setting | Vitocal 250 / E3 & Vitocharge VX3 | Vitocal 200 (WO1C Series) |
 | :--- | :--- | :--- |
-| **Firmware Target** | Vitocal-250 Build | Vitocal-200 Build |
-| **DID Profile File** | `vcalobj.did` | `vcalobj200.did` |
-| **DID Format** | Decimal (e.g., `881`, `548`) | Hexadecimal (e.g., `0x0371`, `0x0100`) |
+| **Firmware Target** | `HCV-*.bin` (Unified: Wi-Fi / LAN / PoE) | `HCV200-*.bin` |
+| **DID Profile File** | `vcalobj.did` (includes VX3 objects) | `vcalobj200.did` |
+| **DID Format** | Decimal (e.g., `274`, `548`, `2569`) | Hexadecimal (e.g., `0x0100`, `0x0371`) |
 | **Log File** | `canLog250.txt` | `canLog200.txt` |
 | **Bus Protocol** | E3 CAN Specification | WO1C CAN Variant |
 
 ---
 
-### Selective DID Profile (`vcalobj200.did`) for Vitocal 200
+## 🛠️ Project Structure & Availability
 
-When using the **Vitocal 200 Firmware**, the DID profile file must be uploaded as `vcalobj200.did`. Addresses correspond strictly to the WO1C / HCV hexadecimal address map:
+This project combines open hardware documentation with ready-to-use, pre-configured hardware units:
 
-```did
-# ==============================================================================
-# embdes Viessmann Vitocal 200 / WO1C Custom DID Profile
-# Line comments starting with '#' are fully supported.
-# ==============================================================================
-
-# Core Temperatures & Controls (WO1C Hex Format)
-{0x0100, OutdoorTemp, Aussentemperatur, 0, 1, FLOAT_TEMP_10},
-{0x0371, OperatingMode, Betriebsart, 0, 1, INTEGER},
-{0x0401, MixerPumpState, StatusMischerPumpe, 0, 1, ON_OFF},
-
-```
-
-## 🛠️ Project Structure & License Model
-
-This project follows a hybrid **Open Hardware / Commercial Software** model to support the community while funding the extensive reverse-engineering work behind the Viessmann CAN protocols.
-
-### 1. Open Hardware (Free)
-All hardware files are open-source. You can find the schematics, PCB layout files (KiCAD/EasyEDA), Bill of Materials (BOM), and a 3D-printable enclosure STL file in the `/hardware` folder. Feel free to DIY and order your own boards.
-
-### 2. Pre-Assembled Hardware (Optional)
-If you do not want to solder SMD components or lack the equipment, you can buy a fully assembled and tested hardware unit inside its enclosure directly from me for **approx. €35 + MwSt ** (plus shipping from Germany). processDidData
-
-### 3. Firmware & Software License
-- **Demo Version (Free):** Includes the local Wi-Fi/MQTT captive portal captive setup, hardware connection test, and displays your unique ESP32 Chip ID.
-- **Full Version (€48 + MwSt)** Unlocks all heating data points, daily energy counters, and native Home Assistant Auto-Discovery. It is a one-time payment per device and works **100% offline** (via a license file uploaded to the file system).
-
----
+1. **Open Hardware (`/hardware`):** Schematics, PCB layout files, Bill of Materials (BOM), and 3D-printable enclosure STL files are available in the `/hardware` folder for DIY builds.
+2. **Pre-Assembled & Ready-to-Use Hardware:** Fully assembled, tested, and pre-flashed adapters (Wi-Fi, Ethernet, and Ethernet + PoE variants) are available directly at **[embdes.com/hcv_e.html](https://embdes.com/hcv_e.html)** ([Bestellseite Deutsch](https://embdes.com/hcv_d.html)).
 
 ![Home Assistant Dashboard](images/HomeAssi-eng-2.png)  ![HCV Configuration Options](images/HCV-Setup.PNG)
 
@@ -66,458 +45,43 @@ If you do not want to solder SMD components or lack the equipment, you can buy a
 
 ## 💻 Getting Started
 
-### Hardware Connection
-Connect the adapter to the **INTERNAL** CAN-bus of your Viessmann heat pump (typically labeled as "Plug 72" / Stecker 72 on the main terminal block). 
+### 1. Hardware Connection
+> **Safety Note:** Always disconnect your heat pump from mains power before opening the controller cover or wiring the CAN bus.
 
-### Firmware Setup
-1. Flash the free firmware build to your ESP32.
-2. Power on the device and connect to the Wi-Fi Access Point generated by the adapter.
-3. Open `http://192.168.1.1` in your browser, enter your local Wi-Fi and MQTT broker credentials.
-4. Copy the unique **Chip ID** shown on the web interface.
+- **Plug 72 (Internal Refrigerant CAN):** Connect `CAN-H` and `CAN-L` to the adapter and select **Passive Mode (0)** in the Web UI. Ideal for high-frequency compressor, inverter, and heat pump telemetry.
+- **Plug 91 (External System CAN):** Connect `CAN-H` and `CAN-L` to the adapter and select **Active Mode (1)** in the Web UI (required for Vitocharge VX3 or parallel operation alongside Vitoconnect; ensure ~60 Ω total bus termination).
 
-### Activating the Full Version
-To unlock all sensors and Home Assistant Auto-Discovery:
-1. Reach out to me via **PM in the Forums** or via Email at `info@embdes.com` with your **Chip ID**.
-2. After payment (€50), you will receive a `license.txt` file.
-3. Upload this file through the adapter's web interface and reboot the device.
-4. Open Home Assistant ➔ **Settings** ➔ **Devices & Services** ➔ **MQTT**—your heat pump will show up automatically!
+### 2. Network & MQTT Setup
+1. **Ethernet / PoE:** Connect a LAN cable; the adapter obtains an IP address via DHCP and is reachable at `http://hcv.local` (or its assigned IP).
+2. **Wi-Fi:** On first boot (or when no network is configured), the adapter opens the `HCV-AP` hotspot at `http://192.168.3.1` to enter your Wi-Fi credentials.
+3. Open **MQTT Broker Configuration** in the Web UI, enter your broker IP, port, and credentials, and enable **MQTT JSON** format for Home Assistant Auto-Discovery.
 
 ---
 
 ## 📊 Supported Data Points (Extract)
 
-- **Analogue Sensors:** Flow/Return temperatures, Outdoor temperature, Domestic Hot Water (DHW) temp, Compressor frequency.
-- **Flowrates:** Allengra Sensor / Volumetric flow rate (properly formatted in `L/h`).
-- **Energy Dashboard:** Daily energy consumption (properly formatted in `kWh` with `total_increasing` state class).
-- **Binary States:** Compressor status, Mixer pump status, Error flags (formatted with native `running` and `problem` device classes).
+- **Analogue Sensors:** Flow/Return temperatures, Outdoor temperature, Domestic Hot Water (DHW) temperature, Compressor speed (`RPS` / `rpm`), System pressure.
+- **Electrical Power Estimation:** Local real-time electrical power calculation (`ElektrischeLeistung` / `CompressorElectPwr` in `W`) without requiring an external energy meter.
+- **Flow Rates:** Volumetric flow rate formatted in `L/h`.
+- **Energy Dashboard:** Daily, monthly, and yearly energy counters formatted in `kWh` (`total_increasing` state class).
+- **Binary States:** Compressor state, circulation/mixer pump states, and error flags (`running` / `problem` device classes).
 
 ---
 
-## ⚙️ Customizing Data Points (Selective DIDs)
+## ⚙️ Modular DID Selection & Custom Profiles (`vcalobj.did` & `user.did`)
+
+### 1. Modular System Sections
+The standard `vcalobj.did` table covers multiple system configurations. Under **Options** in the Web UI, enable only the modules installed in your heating system so only relevant data points are loaded into RAM and published via MQTT:
+- **`[BASE]`**: Core heat pump sensors (outdoor temp, flow/return temp, compressor, system pressure)
+- **`[HK1]` / `[HK2]` / `[HK3]`**: Heating and mixer circuits 1–3
+- **`[DHW]`**: Domestic hot water and circulation
+- **`[BUFFER]`**: Buffer tank sensors
+- **`[PV_VX3]`**: Photovoltaics & Vitocharge VX3 battery storage (automatically activated on Plug 91)
+- **`[SOLAR]`**: Solar thermal system
+
+### 2. Update-Safe Custom DIDs (`user.did`)
+To keep custom data points safe across firmware and `vcalobj.did` updates, store your personal additions in a separate `user.did` file under the `[USER]` section and upload it via the Web UI:
 
-By default, the adapter processes all available data points. To keep your MQTT broker clean and reduce network traffic, you can now upload a custom selection profile via a `vcalobj.did` file through the web interface. 
-
-Only the DIDs specified in this file will be active on the CAN bus, transmitted via MQTT, and displayed in the local web app.
-
-### CAN Bus Logging
-* Integrated CAN bus logging to record and analyze raw network traffic.
-* Supports capturing all bus messages or filtering by specific CAN IDs to easily discover and map new DIDs for custom MQTT messages.
-
-### Data Identifier (DID) Management & Web Interface
-* Structured handling and parsing of Data Identifiers (`vcalobj.did`).
-* Responsive Web UI featuring dedicated help text styling to cleanly separate parameter descriptions from real-time sensor data.
-
-### File Format (`vcalobj.did`)
-
-The file must be uploaded as a plain text or CSV-like format using the following structure:
-`{ID, Description_Original, Description_Custom, Byte_Position, Display_Flag, DID_TYPE}`
-
-Here is a verified example for a minimal setup (Core temperatures, flowrate, and energy counters).
-
-**Note:** New releases may expand the configuration; the file itself is always the source of truth.
-
-```did
-# ==============================================================================
-# embdes Viessmann E3 Custom DID Profile
-# Remove or add rows to customize your MQTT payload and local dashboard.
-# Line comments starting with '#' are fully supported.
-# ==============================================================================
-
-# Core Temperatures
-{268, FlowTemperatureSensor, Vorlauftemperatur, 0, 1, FLOAT_TEMP_10},
-{269, "ReturnTemperatureSensor", "AußeneinheitRücklauftemperatur", ...},
-{271, DomesticHotWaterSensor, WarmwasserTemperatur, 0, 1, FLOAT_TEMP_10},
-{274, OutdoorTemperatureSensor, Aussentemperatur, 0, 1, FLOAT_TEMP_10},
-
-# Flowrate & Hydraulics
-{1043, VolumetricFlowrateSensor, DurchflussSensorStd, 0, 1, FLOAT_LH},
-
-# Energy Dashboard
-{548, EnergyConsumptionPerDay, EnergieaufnahmeProTagInKWh, 0, 1, P_KWH},
-
-# Binary States (On/Off)
-{401, MixerPumpStatus, StatusMischerPumpe, 0, 1, ON_OFF},
-```
-
-### ⚠️ Critical Formatting Rules
-
-To avoid parsing errors on the microcontroller, ensure your `vcalobj.did` strictly adheres to these rules:
-
-1. **No trailing spaces before commas:** Ensure numeric values do not contain spaces before a comma (e.g., use `1,` instead of `1 ,`).
-2. **Entity naming:** Avoid special characters like `%` within the custom description strings. Use clean alphanumeric names (e.g., `LuefterEinsDrehzahl` instead of `LuefterEinsDrehzahl%`).
-3. **Valid Data Types:** Supported `DID_TYPE` tokens are:
-   - `FLOAT_TEMP_10`, `FLOAT_PRES_10`, `FLOAT_PRES_100`
-   - `ON_OFF`, `INT_TIME`, `INT_PERC`, `P_KWH`, `P_WATT`
-   - `FLOAT_LH`,  `INTEGER`
-
-### How to apply changes
-
-1. Create or edit your `vcalobj.did` file using a standard text editor (like VS Code or Notepad++).
-2. Open the adapter's web interface in your browser.
-3. Navigate to the **File Upload** section, select your `vcalobj.did` file, and hit upload.
-4. The adapter will validate the file, save it to the internal flash storage, and dynamically reload the database into RAM without needing a manual hardware reset.
-
-## 🚗 Integration with evcc (PV Charging Manager)
-
-The embdes adapter can be integrated into [evcc](https://evcc.io) as a passive **heat pump power meter**. Since the adapter operates strictly in **read-only mode**, it is 100% safe and will not interfere with your Viessmann warranty.
-
-To display your heat pump's consumption in evcc, add the following configuration to your `evcc.yaml`:
-
-```yaml
-meters:
-  - name: viessmann_heatpump
-    type: custom
-    power:
-      source: mqtt
-      topic: viessmann/wp/state
-      jq: .EnergieaufnahmeProTagInKWh oder EnergyConsumptionCentralHeating # Fetches the daily energy counter from the JSON payload
-```
-
-*Note: The adapter acts as a pure data provider (Push-to-MQTT). No active HTTP polling or writing to the CAN-bus is required or supported.*
-
----
-
-## Web UI Parameter Control (Write Support)
-
-Starting with **v1.14.0**, the HCV Web Interface allows you to adjust parameters directly on the Vitocal 250 heating unit without needing external automation scripts or manual MQTT commands.
-
-![HCV Web UI Parameter Control](https://raw.githubusercontent.com/chrkir/hcv/main/images/IMG_1145.PNG)
-
-### Key Features:
-* **Direct Web Control:** Click on writable parameters within the dashboard to bring up the interaction dialog.
-* **Safety & Boundary Checks:** Displays allowed minimum and maximum boundaries (e.g., `Min: 10 | Max: 60` for `WarmwasserSolltemperaturNormal`) defined by `vcalobj.did` to prevent invalid inputs.
-* **DID Transparency:** Clearly displays the active Data Identifier (e.g., `DID: 0x18C`).
-* **Instant Bus Dispatch:** Clicking **Senden** formats and transmits the updated setpoint straight to the Vitocal CAN bus.
-
----
-<br><br><br>
-
-# 🛠️ Changelog & What's New
-<br>
-
-# Release v1.60
-## What's New in v1.60 ? The  HCV-POE Variant !
-
-* **HCV PoE Variant Support:** Added hardware adaptation for the new Power-over-Ethernet (PoE) board revision. 
-
-* **Unified Firmware (Common Build):** Single firmware binary supporting all current hardware variants (Wi-Fi, Ethernet, and Ethernet + PoE).
-
-* **Wi-Fi Reconnect & Watchdog:** Fixed Wi-Fi reconnect/reset handling and resolved an issue where the Wi-Fi watchdog (AP detection) was disabled.
-
-* **OTA Firmware Verification:** Added extended integrity and CRC verification for firmware binaries during updates.
-
-## Release v1.55
-
-### What's New in v1.55
-
-* **Home Assistant JSON:** Fixed DID value synchronization and discovery templates (`value_json` fallback) for Home Assistant so values not transmitted in every cycle reliably retain their previous state and `LoadProhibited` crashes during discovery are prevented.
-
----
-
-### Changes Included Since v1.52
-
-#### v1.54
-
-* **Log Conversion & Download:** Fixed an issue when converting and downloading CAN logs.
-* **Vitocharge VX3 (CAN):** Enhanced CAN handling for VX3 (`DID 451`, Service `0x77`).
-* **Vitocharge VX3 (DIDs):** Added support for VX3 DIDs `378`–`380`.
-
-#### v1.53
-
-* **Home Assistant Auto-Discovery:** Added Home Assistant auto-discovery support for Vitocharge VX3.
-
----
-
-### Update Notes
-
-* **Existing Home Assistant Entities:** After updating to v1.55, re-triggering Home Assistant discovery is recommended so the updated `value_template` definitions are applied.
-* **Custom DIDs:** Continue maintaining custom or model-specific DID additions in `user.did` so they persist across firmware updates.
-* **vcalobj.did**: You also need to update to the actual vcalobj.did
-
-## Firmware V1.52 – Home Assistant Discovery and DID control update
-
-* ### New Features
-
-    Electrical Compressor Power Calculation: Added a new virtual sensor CompressorElectPwr (DE: VerdichterElektLeistung) for real-time estimation of the compressor's electrical power consumption based on current speed (DID 2569).
-
-    New Data Type INTEGER_10: Added support for tenth-RPS values (DID 2569 / CompressorSpeedRps) with direct conversion to rpm for the Web UI, MQTT JSON, and Home Assistant.
-
-* ### Improvements & Bug Fixes
-
-    Home Assistant MQTT Discovery (QoS 1 + PUBACK): Discovery payloads are now published sequentially with broker acknowledgment (PUBACK). This prevents packet loss caused by TCP queue overflows on initial connect and ensures all configured entities are reliably created.
-
-    Integer Values (INTEGER / INTEGER_10) in MQTT State JSON: Integer data points (including compressor speed, compressor starts, and operating states) are now properly serialized into the state topic (viessmann/wp/state) and updated in Home Assistant.
-
-    Preserved Module Selection on .did Upload & Restore: Converting an uploaded vcalobj.did into the binary /vobjects.dat no longer resets the system categories enabled in the Web UI (heating circuits, DHW, buffer, etc.). Boot and configuration restore loading order has also been fixed.
-
-    CAN Bus Filter for 0x55 Padding Bytes (INT_32): Unused CAN padding bytes (0x55) in 32-bit data points (such as DID 2496 current thermal capacity or DID 2369 compressor starts) are now filtered in the decoder to prevent erroneous multi-million values.
-
-* ### Important Post-Update Notes
-
-    Upload Updated vcalobj.did: After flashing the new firmware, upload the latest vcalobj.did once via the Web UI so the internal binary /vobjects.dat file in flash is regenerated with the new INTEGER_10 data type.
-
-    Home Assistant: If entities were previously missing or stuck on unknown, reload the MQTT device in Home Assistant after uploading the .did file (or remove the device once so it is cleanly recreated by the updated discovery).
-
-## Firmware V1.51 – Maintenace update
-- **Fixed Home Assitant Discovery at startup**
-
-## Firmware V1.50 – Stability, CAN-E3 Parser Hardening & E3onCAN DID Alignment
-
-## Highlights & New Features
-- **Compressor Electrical Power Calculation Re-enabled (`ENAB_POWER_CALC`):** Restored internal electrical power estimation (`ElektrischeLeistung`) for systems without an external energy meter, using real-time compressor speed (`DID 2569`, fixed 1:1 RPS scaling) and outdoor temperature (`DID 274`).
-
-## Bug Fixes & Stability Improvements
-- **Eliminated `1,431,655.77 kW` Power Spikes (`DID 2496` & 32-bit Padding Filter):** Added a centralized element-width (`1`, `2`, `4` bytes) bounds and CAN padding-byte filter (`0x55` / `0x5555` / `0x55555555`, `0xAA...`, `0xFF...`, `0x7F...`) in `processDidData()`. Invalid padding frames sent by Vitocal 250-A units are now discarded while preserving the last valid sensor reading.
-- **Fixed Negative Temperature Parsing (`FLOAT_TEMP_10`):** Corrected signed 16-bit casting and `0xFFFF` handling so sub-zero temperatures (below `0 °C`, including `-0.1 °C`) are accurately decoded instead of being rejected or miscalculated.
-
-## `vcalobj.did` Configuration Updates (E3onCAN Alignment)
-> **Note:** Update your `vcalobj.did` (UNIX `LF` line endings) to apply the corrected DID mappings and payload offsets:
-- **`[BASE]`:** Fixed `DID 2369` (`HeatPumpCompressorStatistical` / compressor starts) payload offset (`0` instead of `6`) and 32-bit length (`4` bytes), cleaned up `DID 2346` (`Msg-Pos = 0`), and enabled `Disp = 1` for core system sensors (`274`, `268`, `269`, `282`, `318`, `1043`, `1770`, `2346`, `2351`, `2369`, `2486`–`2488`, `2496`, `2569`).
-- **`[HK1]`:** Removed non-existent E3onCAN DIDs (`530`, `532`), mapped normal room setpoint to `DID 424` (`HeatingCircuitRoomTemperatureSetpoint`), corrected `Msg-Pos = 0` on `DID 531`, and aligned `DID 526` (heating curve slope) and `DID 528` (heating curve level).
-- **`[HK2]`:** Replaced invalid DIDs (`500`–`507`) with verified E3onCAN Heating Circuit 2 DIDs (`425` room setpoint, `397` operating mode, `527` heating curve slope, `529` heating curve level, `286` flow temperature, `332` mixer 2 flow temperature, `402` mixer 2 pump) with `Msg-Pos = 0`.
-- **`[DHW]`:** Corrected `Msg-Pos = 0` on `DID 392` (`DomesticHotWaterPump`), `DID 396` (`DomesticHotWaterTemperatureSetpoint`), and `DID 873` (`LegionellaProtectionActivation`); removed misplaced `DID 397` and moved `DID 402` to `[HK2]`.
-- **24-Byte Energy Consumption Structs (`DID 548` & `DID 565`):** Verified `Int32` Little-Endian sub-offsets (`0` = CurrentDay, `4` = SevenDays, `8` = CurrentMonth, `12` = LastMonth, `16` = CurrentYear, `20` = LastYear; scale `0.1 kWh`).
-
-## Release V1.48 – Multi-Adapter Support & Memory Alignment Fixes & Maintenace updates
-
-### New Features & Enhancements
-
-* **Multi-HCV Support (Multi-Device Networking):**  
-  Introduced the configurable `Device Id` field (Default: `HCV`). Enables running multiple HCV adapters concurrently on the same MQTT broker without topic overlapping or Home Assistant entity collisions.
-
-* **Dynamic Home Assistant Discovery & Topic Mapping:**  
-  The `deviceId` dynamically maps into Home Assistant Discovery payloads (`uniq_id`, `dev.ids`, entity names) as well as base MQTT publish/subscribe topics.
-
-* **Configuration Backup and Restore:**
-  Restructured "Einstellungen" into a sub-dropdown menu (`Optionen`, `Konfiguration sichern`, `Konfiguration laden`) to allow the HCV-Configuration Data to save and restore from local PC.
-
----
-
-### Bug Fixes & Stability Improvements
-
-* **Memory Alignment & CPU Panic Fix:**  
-  Resolved hardware exception crashes on Xtensa LX6 architecture caused by unaligned 32-bit access in packed structures (`enabledCategories`, IP address fields).
-
-* **MQTT Payload Null-Termination:**  
-  Ensured proper string null-termination (`\0`) on all incoming MQTT payloads prior to logging or execution routines.
-
-* **CAN Port 91 (PV/VX3) DID Isolation:** Fixed `loadVcalObjDat()` active mask logic. Selecting Port 91 now strictly isolates `CAT_PV_VX3` (0x0040) objects, preventing baseline heat pump DIDs from loading.
-
-* **RAM Object Reset:** Added `memset` array clearing in `loadVcalObjDat()` prior to DID parsing to prevent stale default DIDs from persisting in RAM.
-
-* **Active Polling:** Fixed condition evaluation in the VX3 polling task for active request frames on CAN ID `0x441`.
-
-* **CAN-ID Filter Fix (0x690 → 0x451):** In previous firmware versions (including V1.43), canMsgHandler and the smart polling task incorrectly filtered for CAN-ID 0x690.
-
-* **Impact:** UDS diagnostic responses from the Vitocharge VX3 / auxiliary CAN on Plug 91 are transmitted on CAN-ID 0x451 (as positive responses to requests sent to 0x441). The invalid filter caused incoming VX3 payload frames to be discarded and broke passive master detection.
-
----
-
-### 📑 Migration & Upgrade Instructions
-
-1. **OTA Update:** Flash the `v1.45` binary via Web-UI or PlatformIO OTA.
-2. **Single Adapter Setup:** No action required. The adapter boots with default `deviceId` (`Vitocal-CAN`) and resumes standard operation.
-3. **Multi-Adapter Setup:**
-   * Open the web interface (`http://<ADAPTER_IP>/options`).
-   * Update **Device ID** to a unique identifier (e.g., `Vitocal-EG`, `Vitocal-OG`).
-   * Click **Save & Reboot**.
-
-
-## Release v1.41 – Smart Connector Assignment, Transparent VX3 DID Allocation & Ethernet Rescue Mode
-
-This release introduces a streamlined, connector-driven DID management architecture, transparent Vitocharge VX3 integration, and solidifies the Early-Boot Ethernet Rescue Mode for reliable recovery.
-**What’s New in v1.41**
-* Smart Connector-Driven DID Assignment
-    Connector Selection: Added a dedicated CAN Connector dropdown (Stecker 72 vs. Stecker 91) in the Web UI (/options).
-  * Stecker 72 (Internal Refrigerant Circuit CAN): Tailored for local heat pump sensors & circuit modules.
-  * Stecker 91 (System CAN Bus): Used for system-wide metrics and external device integration.
-
-    Dynamic UI Form Adaptation: Selecting Stecker 91 automatically hides module-specific checkboxes (Heizkreis 1–3, DHW, Buffer) in the frontend to prevent invalid or conflicting configuration options.
-
-* Transparent Vitocharge VX3 / PV Integration
-  * Removed UI Clutter: The standalone VX3 / c_pv checkbox has been removed from the frontend UI.
-  * Unified Object Storage: Vitocharge VX3 DIDs are now natively embedded within the core /vobjects.dat file.
-  * Automatic Backend Activation: When Stecker 91 is selected, the firmware automatically injects the CAT_VX3 bit (0x0040 / Bit 64) into the active object bitmask (activeMask) during loadVcalObjDat(). PV, battery, and inverter metrics are loaded seamlessly without requiring user intervention.
-
-* Early-Boot Ethernet Rescue Mode (Hot-Plug Recovery)
-  * Deterministic Network Modes: Strict separation between Ethernet (netMode = 0) and Wi-Fi (netMode = 1). No unexpected fallback switching.
-
-    Bootloop & Freeze Prevention: If a corrupted or oversized custom .did file prevents the device from starting, trigger the rescue mode via hot-plug:
-
-        Unplug the Ethernet cable.
-
-        Power-cycle the HCV module.
-
-        Re-plug the Ethernet cable within 10 seconds of cold boot.
-
-    Safe Recovery Environment: The device enters Rescue Mode ([http://hcv.local](http://hcv.local) and Telnet on Port 23). Custom user DID files (/uobjects.dat) are completely bypassed, allowing web/FTP/Telnet access to delete or repair damaged files.
-
-## Release v1.38
-
-Comprehensive stability update focusing on Wi-Fi connection resilience, LwIP stack crash prevention, and UI setup flexibility.
-
-## Key Improvements & Fixes
-
-* **Active Wi-Fi Watchdog & Auto-Recovery:**
-  * Integrated background monitoring for Wi-Fi connection state.
-  * Periodically retries connection every 15 seconds if disconnected.
-  * Triggers an automatic system reboot (`ESP.restart()`) after 5+ minutes of continuous disconnection (e.g., during night-time router/repeater reboots) to guarantee clean re-association with the AP.
-
-* **Deterministic Network Mode:**
-  * **Ethernet Mode:** PHY initializes on boot and strictly waits for cable connection and DHCP IP lease. Prevents unintended fallback to Wi-Fi. Supports hot-plugging.
-  * **Wi-Fi Mode:** Connects strictly to the configured Wi-Fi network.
-
-* **LwIP Stack & Crash Prevention (`mbox` Fix):**
-  * Optimized initialization sequence in `startNetwork()`.
-  * `WiFi.mode(WIFI_STA)` is invoked at the very start to ensure LwIP mailboxes and tasks are fully operational before launching CAN bus tasks, WebServer, or MQTT sockets.
-
-* **Flexible Wi-Fi Pre-Configuration (Web UI):**
-  * Replaced static select dropdown with a free-text `<input>` linked to an HTML5 `<datalist>`.
-  * Allows manual SSID entry in Ethernet mode to pre-configure Wi-Fi credentials without requiring an active Wi-Fi scan.
-
----
-
-### Release v1.33
-* **Added:**&emsp; Expanded Telnet terminal functions and command handling for remote diagnostics.
-* **Added:**&emsp; Dedicated logging for MQTT connection status and WiFi disconnect reason codes.
-* **Improved:**&emsp; Enhanced WiFi stability and compatibility with modern routers (PMF handling & disabled modem-sleep).
-* **Improved:**&emsp; Reliability of NTP time synchronization across network interfaces.
-* **Fixed:**&emsp; Cold-boot panic crash (`ESP_RST_PANIC`) during W5500 Ethernet initialization with plugged cable.
-* **Fixed:**&emsp; Byte-alignment offset issue causing incorrect IP address rendering ("IP address all equal").
-* **Fixed:**&emsp; Telnet session lifecycle and socket handling for the Ethernet variant.
-* **Fixed:**&emsp; Relative boot timestamp calculations and log message update frequency.
-
-### 🆕 New: HCV Ethernet & WLAN Edition - Release 1.30
-
-In addition to the Wi-Fi-only version, the **HCV Ethernet Edition** is now available.
-
-* 🔌 **Dual Connectivity (LAN & Wi-Fi):** Connect either via a standard RJ45 Ethernet network cable or Wi-Fi.
-* 📶 **Ideal for Basement Installations:** Maximum stability and reliability – even in utility rooms with poor Wi-Fi reception.
-* ⚡ **Same Full Feature Set:** Full support for all CAN data points, Home Assistant Auto-Discovery, and 100% cloud-free local operation.
-
-### Release v1.29
-* **Fixed:** Resolved issue with Access Point (AP) mode selection.
-* **Fixed:** Fixed main page rendering and display issues in Google Chrome browsers.
-* **Fixed:** Corrected DID access for CAN ID `0x693` (Display Unit).
-* **Added:** Password visibility toggle in the WebUI configuration panel.
-
-### Hardware 1.6
-* **Changed CAN Line protection**
-
-### Release v1.25 – Dynamic VX3 DID Engine & Multi-Mode Support
-### 🚀 Key Improvements & Features
-* **Dedicated `vx3obj.did` Table File:** Fully decoupled VX3 data points from the standard Vitocal table (`vcalobj.did`).
-* **Three Flexible Operating Modes:**
-  1. **Heat Pump Only (without VX3):** Standard operating mode for standalone Vitocal heat pump systems.
-  2. **Heat Pump + VX3:** Combined mode to read data from both the heating system and the PV/battery storage.
-  3. **VX3 Only (without Heat Pump):** Dedicated mode for standalone Vitocharge storage/inverter installations.
-* **Enhanced DID Engine (v1.25 / v1.24):** Fully dynamic decoding for all payload sizes (1, 2, and 4 bytes) including Big-Endian processing, signed power values (charge/discharge), and 32-bit multi-frame UDS responses (e.g., grid feed-in/consumption meters like DID 535).
-
-### 📜 Changelog Summary (v1.22 – v1.25)
-* **v1.25:** Improved VX3 mode detection and web display logic.
-* **v1.24:** Added 32-bit integer handling (P_KWH / P_WATT) and improved sign/endianness processing.
-* **v1.23:** Removed page refresh flicker on `httpMain`, corrected write-filter logic (`writeFlg`) for read-only sensor points, and added new VX3 configuration options in the Web UI.
-* **v1.22:** Added dedicated VX3 data handler (active & passive mode), introduced `vx3obj.did` file, and fixed `vcalobj.did` mappings (corrected DID 534/535 to 526/528).
-
-### Enhancements (v1.21)
-* **Multi-Frame DID Support:** Added ISO-TP multi-frame decoding support for long DIDs spanning multiple CAN messages. 
-
-### Bug Fixes & Stability (v1.20)
-* **Critical Wi-Fi Auto-Connect Fix:** Corrected WiFi.begin() parameter passing in auto-select mode, resolving connection issues when BSSID lock is unused.
-* **Wi-Fi 6 (802.11ax) Support:** Explicitly enabled 802.11ax protocol support on ESP32-C6 targets (TARG_V250_C6) to prevent connection timeouts on Wi-Fi 6 routers (e.g., FRITZ!Box AX).
-* **AP Mode Wi-Fi Scanning:** Configured AP mode to run in dual WIFI_AP_STA mode to allow asynchronous scanning of nearby networks during setup.
-* **Watchdog Stability (TWDT Fix):** Offloaded OTA reboot and factory reset operations from the async_tcp task context to prevent Task Watchdog resets.
-
-### New Features & UI Enhancements
-* **SSID Selection Dropdown:** Populates nearby Wi-Fi SSIDs with signal strength indicators (dBm) directly from the scan cache.
-* **Web UI Factory Reset:** Added factory reset trigger into the setup dropdown menu (accessible exclusively in AP mode with safety prompt).
-* **Clean UI Formatting:** Improved active SSID dropdown rendering.
-
-### 🐛 Bug Fixes & Refinement (v1.19)
-* **CAN Data Display:** Fixed an issue introduced in v1.18 where CAN data was not displaying correctly in the interface.
-* **DID Integer Display:** Fixed false DID value formatting and display for integer units.
-
-### 🌐 MQTT & System Stability (v1.18)
-* **Home Assistant Auto-Discovery:** Fixed HA Discovery functionality upon MQTT reconnect, including proper handling of retained messages.
-* **Boot State Display:** Set default DID value display to `--` right after HCV boot until valid data is received.
-* **DID Object Management:** Fixed automatic reloading of DID objects immediately after a new file upload.
-* **Wi-Fi Auto-Reconnect:** Improved Wi-Fi reconnect mechanism by resetting the Wi-Fi channel after a timeout event.
-
-### ⚙️ System Control & Network Configuration (v1.16 – v1.17)
-* **Global Reset:** Added a global system reset function with safe CAN bus deinitialization (`can deinit`).
-* **Wi-Fi Manager:** Reworked Wi-Fi configuration with integrated Access Point (AP) selection.
-
----
-
-## ⚠️ Upgrade Note
-If you are upgrading from v1.18, updating to **v1.19.0** is strongly recommended to resolve the CAN data display issue.
-
-## ✉️ Contact & Support
-
-If you want to buy a pre-assembled board or a software license, please contact me:
-- **Home Assistant Forum:** [@chrkir](https://home-assistant.io)
-- **ioBroker Forum:** [@chrkir](https://iobroker.net)
-- **Email:** `info@embdes.com`
-
-*Disclaimer: This is a third-party community project. This project is not affiliated with, authorized, or endorsed by Viessmann.*
-
-## Links & Resources
-
-- [GitHub Repository](https://github.com/chrkir/hcv)
-- [Dokumentation](https://github.com/chrkir/hcv/tree/main/docu)
-- [Hardware Ordner](https://github.com/chrkir/hcv/tree/main/hardware)
-- [Software Ordner](https://github.com/chrkir/hcv/tree/main/software)
-
-
-
-
-
-### Update-Info: Modulare DID-Auswahl & Einbindung eigener DIDs
-
-Dieses Update passt die DID-Verarbeitung im HCV-Adapter direkt an die individuelle Ausstattung der jeweiligen Vitocal-Anlage an.
-
----
-
-#### 1. Abbildung der eigenen Vitocal-Konfiguration
-
-Die zentrale DID-Tabelle (`vcalobj.did`) deckt verschiedene Anlagentypen und Erweiterungen ab. Über das Web-Interface unter **Optionen** lässt sich die Konfiguration exakt auf die tatsächlich verbauten Komponenten einstellen:
-
-* **[BASE]**: Grundfunktionen (Außentemperatur, Vorlauf, Systemdruck, Verdichter)
-* **[HK1] / [HK2] / [HK3]**: Heiz- und Mischerkreise
-* **[DHW]**: Warmwasserbereitung und Zirkulation
-* **[BUFFER]**: Pufferspeicher
-* **[PV_VX3]**: Photovoltaik & Vitocharge VX3
-* **[SOLAR]**: Solaranlage
-
-**Ablauf:** Im Web-Interface werden nur die Haken bei den Modulen gesetzt, die in der eigenen Heizung vorhanden sind. Der Adapter liest daraufhin ausschließlich diese Datenpunkte in den Speicher ein.
-
----
-
-#### 2. Eigene DIDs und Update-Sicherheit (`user.did`)
-
-Um eigene Anpassungen bei Updates der Standard-Tabelle nicht zu verlieren, ist die Konfiguration getrennt:
-
-* **Standard-Datei (`vcalobj.did`)**: Enthält die vom Adapter mitgelieferten Viessmann-DIDs.
-* **Eigene Datei (`user.did`)**: Enthält benutzerdefinierte DIDs in der Sektion `[USER]`.
-
-Beim Aktualisieren der `vcalobj.did` bleibt die `user.did` auf dem Gerät erhalten. Der Adapter lädt beim Start die ausgewählten Standard-Sektionen und hängt die Einträge aus der `user.did` an.
-
----
-
-#### 3. Funktionsweise im Hintergrund
-
-* **Upload:** Beim Hochladen einer `.did`-Datei wird der Inhalt einmalig in eine Binärdatei auf dem Gerät umgewandelt (`/vobjects.dat` bzw. `/uobjects.dat`).
-* **Systemstart:** Das zeilenweise Einlesen und Zerlegen von Textzeilen entfällt. Der Adapter lädt die gefilterten Datenblöcke direkt in den Arbeitsspeicher.
-
----
-
-### Kurzanleitung zur Einrichtung
-
-1. `vcalobj.did` im Web-Interface hochladen.
-2. Unter **Optionen** die Sektionen aktivieren, die in der eigenen Vitocal verbaut sind.
-3. Eigene DIDs (falls vorhanden) in der Datei `user.did` unter `[USER]` ablegen und hochladen:
 ```ini
 [USER]
-{ 9999, "CustomSensor", "Mein_Eigener_Wert", 0, FLOAT_TEMP_10, 0, 0, 0x680, 1, 0, 2 }
-
-```
+{ 9999, "CustomSensor", "My_Custom_Value", 0, FLOAT_TEMP_10, 0, 0, 0x680, 1, 0, 2 }
