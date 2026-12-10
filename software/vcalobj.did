@@ -27,6 +27,7 @@
 # ==============================================================================
 # BASE / SYSTEM (Immer aktiv: Basis-Sensoren, Kompressor, Leistung, Druck)
 # ==============================================================================
+[VERSION=2602]
 [BASE]
 { 274,  "OutsideTemperatureSensor",                      "Aussentemperatur",                 0,       FLOAT_TEMP_10,    0,    0, 0x680,    0,     0,       2 },
 { 268,  "FlowTemperatureSensor",                         "Vorlauftemperatur",                0,       FLOAT_TEMP_10,    0,    0, 0x680,    0,     0,       2 },
@@ -37,7 +38,7 @@
 { 1770, "SecondaryOutletTempSensor",                     "Ruecklauftemperatur",              0,       FLOAT_TEMP_10,    0,    0, 0x680,    0,     0,       2 },
 { 2346, "CompressorSpeedPercent",                        "KompressorDrehzahl",               0,       INT_PERC,         0,    0, 0x680,    0,     0,       1 },
 { 2351, "HeatPumpCompressor",                            "WaermepumpeKompressorStatus",      0,       ON_OFF,           0,    0, 0x680,    0,     0,       1 },
-{ 2369, "HeatPumpCompressorStatistical",                 "KompressorStartsGesamt",           0,       INTEGER,          0,    0, 0x680,    0,     0,       2 },
+{ 2369, "HeatPumpCompressorStatistical",                 "KompressorStartsGesamt",           6,       INTEGER,          0,    0, 0x680,    0,     0,       2 },
 { 2486, "CurrentElectPwrRefrigCircuit",                  "ElektrischeLeistungKaeltekreis",   0,       P_WATT,           0,    0, 0x680,    0,     0,       4 },
 { 2487, "CurrentElectPwrElectricHeater",                 "ElektrischeLeistungHeizstab",      0,       P_WATT,           0,    0, 0x680,    0,     0,       4 },
 { 2488, "CurrentElectPowerConsumSystem",                 "AktuelleElektrischeLeistungGesamt", 0,      P_WATT,           0,    0, 0x680,    0,     0,       4 },
@@ -63,7 +64,7 @@
 { 526,  "HeatingCircuit1HeatingCurveSlope",             "HeizkurveNeigungHK1",               0,       FLOAT_TEMP_10,    2,   35, 0x680,    0,     1,       2 },
 { 528,  "HeatingCircuit1HeatingCurveLevel",             "HeizkurveNiveauHK1",                0,       FLOAT_TEMP_10, -130,  400, 0x680,    0,     1,       2 },
 { 381,  "CentralHeatingPump",                           "HeizungspumpeStatus",               0,       ON_OFF,           0,    0, 0x680,    0,     0,       1 },
-{ 548,  "EnergyConsumptionCentralHeating",              "EnergieaufnahmeTagHeizung",         0,       P_KWH,            0,    0, 0x680,    0,     0,       4 },
+{ 548,  "EnergyConsumptionCentralHeating",              "EnergieaufnahmeTagHeizung",         0,       FLOAT_PKWH_10,    0,    0, 0x680,    0,     0,       4 },
 { 284,  "MixerOneCircuitFlowTemperatureSensor",         "MischerVorlauftemperatur",          0,       FLOAT_TEMP_10,    0,    0, 0x680,    0,     0,       2 },
 { 401,  "MixerOneCircuitPump",                          "MischerpumpeStatus",                2,       ON_OFF,           0,    0, 0x680,    0,     0,       1 },
 { 987,  "MixerOneCircuitFlowTempTargetSetpoint",        "MischerZielVorlauftemperatur",      0,       FLOAT_TEMP_10,    0,    0, 0x680,    0,     0,       2 },

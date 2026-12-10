@@ -5,6 +5,28 @@ All notable changes to the **embdes HCV** firmware, DID profiles, and hardware r
 
 ---
 
+## [v1.65] - Vitocal 200 (V200) Support, PoE CAN LED & Cumulative Fixes (v1.62–v1.65)
+
+### v1.65
+- **V200 Hardware Support:** Initial firmware support for Viessmann Vitocal 200 (`V200`) heat pump hardware.
+- **PoE Hardware (`HCVe2-PoE`):** Added CAN bus activity LED indication on the PoE board revision.
+- **`vcalobj.did` Definitions:** Fixed value definitions and scaling for DIDs `424`, `425–426`, `531`, and `2350–2351`.
+
+### v1.64
+- **DID Version Control:** Introduced version tracking for the `vcalobj.did` object definition file.
+- **DID 548 Handling:** Fixed description and multi-value decoding for DID `548` (`EnergyConsumptionCentralHeating`).
+
+### v1.63
+- **Boot & AP Mode:** Fixed boot sequence and Access Point (`HCV_AP`) fallback handling when no Wi-Fi credentials are configured.
+- **DID Fallback Cleanup:** Removed hardcoded default DIDs and replaced them with a load status message when no `.did` / `vobjects.dat` objects are present.
+- **DID Write Check:** Disabled the restrictive DID write check (write permission check now always returns enabled).
+
+### v1.62
+- **Home Assistant Discovery:** Fixed invalid `state_class` attributes and integer percentage entity definitions in MQTT auto-discovery.
+- **Compressor Power:** Fixed electrical/thermal compressor power calculation based on compressor RPM.
+
+---
+
 ## [v1.60] – HCV-PoE Support & Unified Firmware
 
 ### New Features
@@ -25,7 +47,7 @@ All notable changes to the **embdes HCV** firmware, DID profiles, and hardware r
 ### Included Changes from v1.53 – v1.54
 - **Log Conversion & Download (v1.54):** Fixed an issue when converting and downloading CAN logs.
 - **Vitocharge VX3 CAN Handling (v1.54):** Enhanced CAN handling for VX3 (`DID 451`, Service `0x77`).
-- **Vitocharge VX3 DIDs (v1.54):** Added support for VX3 DIDs `378`–`380`.
+- **Vitocharge VX3 DIDs (v1.54):** Added support for VX3 DIDs `378`–`380`.Kv
 - **Home Assistant Auto-Discovery (v1.53):** Added Home Assistant auto-discovery support for Vitocharge VX3.
 
 ### Post-Update Notes
