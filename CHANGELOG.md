@@ -2,6 +2,19 @@
 # Changelog – embdes HCV Firmware & Hardware
 
 All notable changes to the **embdes HCV** firmware, DID profiles, and hardware revisions are documented in this file.
+---
+
+## V1.70 (2026-12-16)
+
+- **Vitocal 200:** Added Vitocal 200 firmware load support
+- **Vitocharge VX3:** Expanded VX3 message handling/decoding and optimized VX3 polling task (boot delay, master detection, error logging)
+- **Bus Check (X91):** Added validation check for invalid passive configuration on connector X91
+- **Data Model:** Added code support to allow extending Configuration data in file system
+- **E3 Multi-Frame Decoding:** Fixed `0xB0` multi-frame offset (`bytePos <= 3`) and `0xB6` handling (fixes `+25.6` jumps on DID 548)
+- **Home Assistant & Data Types:** Unified HA Auto-Discovery onto central type table (`haTypeTable`) and added `FLOAT_PKWH_10`
+- **Generic Types:** Added `FLOAT_10`, `FLOAT_KELVIN_10`, and `COUNTER_INC` (`vcalobj`: DID 526, 528, 1770, 2369, 2569)
+- **Power Calculation:** Corrected compressor power curve in the lower speed range (DID 9999)
+- **MQTT Persistence:** Fixed persistence of MQTT configuration across firmware updates
 
 ---
 
