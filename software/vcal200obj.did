@@ -1,0 +1,35 @@
+[VERSION=1201]
+# Vitocal 200 / Vitotronic WO1C (CANopen PDOs, Stecker 72, 250 kbit/s)
+# Format: { COB_ID_dez, didTyp, bytePos, payloadSize, "DescDE", "DescEN" }
+# COB_ID_dez, didTyp,   bytePos, payloadSize, "DescDE", "DescEN" }
+[BASE]
+{ 572,  FLOAT_TEMP_10,  0,       2, "Aussentemperatur",         "OutsideTempSensor" }             # 0x23C (-0.6 °C)
+{ 572,  FLOAT_TEMP_10,  3,       2, "Referenztemperatur",       "ReferenceTempSensor" }           # 0x23C (20.2 °C)
+{ 568,  FLOAT_TEMP_10,  0,       2, "VorlauftemperaturWP",      "HeatPumpSupplyTempSensor" }      # 0x238 (39.9 °C)
+{ 568,  FLOAT_TEMP_10,  3,       2, "PrimaerquelleEintritt",    "PrimaryInletTempSensor" }        # 0x238 (6.1 °C)
+{ 564,  FLOAT_TEMP_10,  0,       2, "RuecklauftemperaturSek",   "SecondaryReturnTempSensor" }     # 0x234 (34.0 °C)
+{ 564,  FLOAT_TEMP_10,  3,       2, "RuecklauftemperaturWP",    "HeatPumpReturnTempSensor" }      # 0x234 (35.9 °C)
+{ 576,  FLOAT_TEMP_10,  0,       2, "Heissgastemperatur",       "HotGasTempSensor" }              # 0x240 (46.6 °C)
+{ 772,  FLOAT_TEMP_10,  0,       2, "Verdampfertemperatur",     "EvaporatorTempSensor" }          # 0x304 (-3.1 °C)
+{ 772,  FLOAT_TEMP_10,  2,       2, "PrimaerquelleAustritt",    "PrimaryOutletTempSensor" }       # 0x304 (-2.4 °C)
+{ 776,  FLOAT_TEMP_10,  0,       2, "Verfluessigertemperatur",  "CondenserTempSensor" }           # 0x308 (44.7 °C)
+{ 548,  P_WATT,         0,       2, "ElektrischeLeistung",      "CurrentElectPowerConsumSystem" } # 0x224 (1560 W)
+{ 548,  P_WATT,         4,       2, "ThermischeLeistung",       "CurrentThermalCapacitySystem" }  # 0x224 (7181 W)
+{ 668,  INTEGER,        0,       2, "VolumenstromSekundaer",    "SecondaryVolumeFlow" }           # 0x29C (945 L/h)
+{ 668,  INTEGER,        3,       2, "Verdichterdrehzahl",       "CompressorSpeed" }               # 0x29C (1850 rpm)
+{ 1020, FLOAT_PRES_100, 0,       2, "KaeltekreisHochdruck",     "HighPressureSensor" }            # 0x3FC (31.89 bar)
+{ 1020, FLOAT_PRES_100, 3,       2, "KaeltekreisNiederdruck",   "LowPressureSensor" }             # 0x3FC (23.73 bar)
+{ 968,  ON_OFF,         0,       1, "SekundaerpumpeStatus",     "SecondaryPumpState" }            # 0x3C8 (ON)
+{ 968,  INT_PERC,       1,       1, "SekundaerpumpeDrehzahl",   "SecondaryPumpSpeed" }            # 0x3C8 (100 %)
+{ 967,  INTEGER,        0,       1, "BetriebsmodusWP",          "HeatPumpOperatingMode" }         # 0x3C7 (3)
+{ 967,  INT_PERC,       1,       1, "VerdichterAnsteuerung",    "CompressorControlPercent" }      # 0x3C7 (70 %)
+[HK1]
+{ 560,  FLOAT_TEMP_10,  0,       2, "HK1Vorlauftemperatur",     "HeatingCircuit1FlowTemp" }       # 0x230 (43.3 °C)
+{ 560,  FLOAT_TEMP_10,  3,       2, "HK1Raumtemperatur",        "HeatingCircuit1RoomTemp" }       # 0x230 (18.8 °C)
+{ 552,  FLOAT_TEMP_10,  0,       2, "HK1VorlaufSolltemperatur", "HeatingCircuit1FlowTempTarget" } # 0x228 (42.0 °C)
+{ 552,  FLOAT_TEMP_10,  4,       2, "HK1RaumSolltemperatur",    "HeatingCircuit1RoomTempTarget" } # 0x228 (20.0 °C)
+{ 624,  ON_OFF,         0,       1, "HK1PumpeStatus",           "HeatingCircuit1PumpState" }      # 0x270 (ON)
+[DHW]
+{ 556,  FLOAT_TEMP_10,  3,       2, "Warmwassertemperatur",     "DomesticHotWaterTempSensor" }    # 0x22C (44.3 °C)
+[BUFFER]
+{ 652,  FLOAT_TEMP_10,  0,       2, "Puffertemperatur",         "BufferTempSensor" }              # 0x28C (37.7 °C)
