@@ -4,6 +4,26 @@
 All notable changes to the **embdes HCV** firmware, DID profiles, and hardware revisions are documented in this file.
 ---
 
+## V1.75 - 2026-12-23
+
+### Added
+- Error detection and logging for the VX3 task (TWAI transmit errors, bus-off states, and mutex timeouts) to simplify bus and hardware conflict diagnostics on Connector 91.
+- Automatic configuration header / startup snapshot in `/error.log` (firmware version and current configuration state).
+- Dynamic log buffer allocation with automatic recovery on buffer overflow.
+
+### Changed
+- Reworked VX3 polling on Connector 91 with timeout handling, circuit-breaker logic (temporarily blocking unresponsive DIDs instead of redundant polling), and improved coexistence with external master traffic (passive listening / opportunistic gap polling).
+
+### Fixed
+- Memory alignment handling for configuration data (removed `packed` attribute / aligned 32-bit fields and safe `memcpy` access helpers) to prevent memory access crashes.
+- Web handler buffer initialization and explicit type conversions to prevent null-pointer issues and stack overflows when processing configuration and log data.
+
+### Update Notes
+- If you are updating from a version prior to 1.70, this release also includes cumulative improvements such as unified Home Assistant auto-discovery, E3 multi-frame decoding fixes, improved MQTT settings persistence across updates, and Vitocal 200 (`v200`) support.
+- If an issue persists after updating to 1.75, please attach `/error.log` when opening an issue — the new startup header and VX3 diagnostics significantly speed up troubleshooting.
+
+---
+
 ## V1.70 (2026-12-16)
 
 - **Vitocal 200:** Added Vitocal 200 firmware load support
